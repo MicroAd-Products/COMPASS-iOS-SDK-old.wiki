@@ -273,3 +273,8 @@ CompassSDKとライブラリのインポート後に、以下の処理を行う
 ***
 
 ![samplecode2](https://cloud.githubusercontent.com/assets/22636190/21413453/b64c74c0-c83a-11e6-9721-4664f01bf583.png)
+
+## その他
+- UITableView内に広告を組み込む場合
+    - UITableViewCell.ContentViewをご利用ください
+    - contentView.userInteractionEnabledをfalseにすることで広告TAPイベントが有効となります
