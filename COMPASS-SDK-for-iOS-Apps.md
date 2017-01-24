@@ -17,27 +17,28 @@ iOS 8.0 以上
 
  1. ダウンロードしたファイルを解凍する
  1. プロジェクトを右クリックし、「Add Files to “(プロジェクト名)” ...」を選択する
- ![import1](https://cloud.githubusercontent.com/assets/22636190/21413443/b6109158-c83a-11e6-90e1-da9bf78756e5.png)
+ ![import1](images/import1.png)
  1. 1.で解凍したフォルダ内の、「CompassSDK」フォルダを選択する
  1. 「Copy items if needed」と「Create groups」にチェックをいれ、
  「Add」ボタンをクリックし、プロジェクトに追加する
- ![import2](https://cloud.githubusercontent.com/assets/22636190/21413438/b60d3922-c83a-11e6-933d-11f993c5c2ef.png)   
+ ![import2](images/import2.png)   
  1. 「CompassSDK」グループとそのグループの配下に以下のファイルが追加されたことを確認する
     * libCompassSDK.a
     * CompassView.h
     * CompassInterstitialView.h  
- ![import3](https://cloud.githubusercontent.com/assets/22636190/21413440/b60eb9a0-c83a-11e6-8ac2-5ccb0596fc0d.png)
+ ![import3](images/import3.png)
  1. Projectnavigatorでプロジェクトを選択する
  1. 「Linked Frameworks and Libraries」を開き、＋ ボタンをクリックする
  1. 「Add Other」をクリックする  
- ![import4](https://cloud.githubusercontent.com/assets/22636190/21413441/b60f8402-c83a-11e6-9d84-fe02d64cf3a8.png)
+ ![import4](images/import4.png)
  1. 4.で追加したフォルダ内の「libCompassSDK.a」を選択し、Openボタンをクリックする  
- ![import5](https://cloud.githubusercontent.com/assets/22636190/21413439/b60e1798-c83a-11e6-9ea3-119e213af1ab.png)
+ ![import5](images/import5.png)
  1. 「AdSupport.framework」と「CoreLocation.framework」も追加する   
- ![import6](https://cloud.githubusercontent.com/assets/22636190/21413442/b6104978-c83a-11e6-93a8-97791338a96e.png)![import7](https://cloud.githubusercontent.com/assets/22636190/21413445/b62ccf3a-c83a-11e6-84d7-152e5efcdee8.png)
+ ![import7](images/import7.png)
+ ![import6](images/import6.png)
  1. 「Linked Frameworks and Libraries」に追加したライブラリと  
      フレームワークが追加されていることを確認する     
-![import8](https://cloud.githubusercontent.com/assets/22636190/21413446/b62d2f52-c83a-11e6-9ee0-ca638a452d8f.png)
+![import8](images/import8.png)
 
 ### SDKを使用するための設定
 
@@ -52,7 +53,7 @@ iOS 8.0 以上
 | NSLocationWhenInUseUsageDescription| String  | 位置情報取得の許可を求めるためのメッセージ<br> * 位置情報を連携させる場合は、必須                |
 | NSLocationAlwaysUsageDescription   | String  | 位置情報取得の許可を求めるためのメッセージ<br> * 位置情報を連携させる場合は、必須                |
 
-![setting1](https://cloud.githubusercontent.com/assets/22636190/21413455/b6503d58-c83a-11e6-86a8-0d9bc708a841.png)
+![setting1](images/setting1.png)
 
 
 ### インライン広告設定手順
@@ -91,11 +92,11 @@ iOS 8.0 以上
  
  * 縦表示
  
-![inlinesample1](https://cloud.githubusercontent.com/assets/22636190/21413447/b62dccdc-c83a-11e6-8359-ac0ed4266bc3.jpg)
+![inlinesample1](images/inlineSample1.jpg)
 
  * 横表示
  
-![inlinesample2](https://cloud.githubusercontent.com/assets/22636190/21413449/b63316a6-c83a-11e6-8139-d16c932fe68f.jpg)
+![inlinesample2](images/inlineSample2.jpg)
 
  
 ### インライン広告クラス詳細
@@ -187,12 +188,12 @@ iOS 8.0 以上
  
  * 縦表示
  
-![interstitialsample2](https://cloud.githubusercontent.com/assets/22636190/21413450/b634f20a-c83a-11e6-8fba-ce8f53057aa0.jpg)
+![interstitialsample2](images/interstitialSample1.jpg)
 
 
  * 横表示
  
-![interstitialsample2](https://cloud.githubusercontent.com/assets/22636190/21413450/b634f20a-c83a-11e6-8fba-ce8f53057aa0.jpg)
+![interstitialsample2](images/interstitialSample2.jpg)
 
 
 ### インターステシャル広告クラス詳細
@@ -242,21 +243,21 @@ iOS 8.0 以上
 
 ### Objectivie-Cのサンプル
 
-![samplecode](https://cloud.githubusercontent.com/assets/22636190/21413452/b64b9c80-c83a-11e6-883e-0f81eb2aa757.png)
+![samplecode](images/sampleCode.png)
 
 ### Swiftで開発する場合
 CompassSDKとライブラリのインポート後に、以下の処理を行う
  
  1. 「File」→「New」から「File...」を選択する  
- ![swift1](https://cloud.githubusercontent.com/assets/22636190/21413457/b6564928-c83a-11e6-821b-5eaea5c845b3.png)
+ ![swift1](images/swift1.png)
  1. 「Header File」を選択し、「Next」を押下する  
- ![swift2](https://cloud.githubusercontent.com/assets/22636190/21413456/b655988e-c83a-11e6-80ff-47a9243c8e95.png)
+ ![swift2](images/swift2.png)
  1. 適当なファイル名を入力し、「Create」を押下し、ファイルを生成する  
- ![swift3](https://cloud.githubusercontent.com/assets/22636190/21413458/b66a09ea-c83a-11e6-8591-014d075dafb4.png)
+ ![swift3](images/swift3.png)
  1. Projectnavigatorでプロジェクトを選択する  
  1. 「Swift Compile - Code Generation」を開く  
  1. 「Objective-C Bridging Header」に3.で生成したファイル名を入力する  
- ![swift4](https://cloud.githubusercontent.com/assets/22636190/21413459/b66d8d86-c83a-11e6-9b6c-81e01b46963d.png)
+ ![swift4](images/swift4.png)
  1. 3.で作成したファイルを開き、以下のコードを追加する   
    	<html>
 　	<pre>
@@ -264,15 +265,15 @@ CompassSDKとライブラリのインポート後に、以下の処理を行う
 	 #import "CompassInterstitialView.h"
 	</pre>
 	</html> 
- ![swift5](https://cloud.githubusercontent.com/assets/22636190/21413460/b6728dcc-c83a-11e6-9ebe-0cc6b58c14e1.png)
+ ![swift5](images/swift5.png)
 
 ### Swiftのサンプル
 
-![sampleswift](https://cloud.githubusercontent.com/assets/22636190/21413454/b64ee570-c83a-11e6-8af3-3f8df476d27f.png)
+![sampleswift](images/sampleSwift.png)
 
 ***
 
-![samplecode2](https://cloud.githubusercontent.com/assets/22636190/21413453/b64c74c0-c83a-11e6-9721-4664f01bf583.png)
+![samplecode2](images/sampleCode2.png)
 
 ## その他
 - UITableView内に広告を組み込む場合
