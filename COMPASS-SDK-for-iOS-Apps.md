@@ -23,12 +23,15 @@ iOS 8.0 以上
 
 ダウンロードしたファイルを解凍し, COMPASS SDK と COMPASS SDK が利用しているライブラリーを導入する.
 
-COMPASS プロパティを読み込むためビルドの設定する.
+1. 導入後, `Configurations` 画面で利用しているビルドスキームをコピーする.
+2. コピーしたスキームを `Production` にリネームする.
+3. ビルド設定画面 (プロダクトメニュー → `Scheme` → `Edit Scheme`) を開いて `Run` と `Archive` の `Build Configuration` 項目では`Production` スキームを設定する.
+4. Info.plist に COMPASS プロパティを読み込むため下記ような設定を追加する.
 
-~~~
-    <key>CompassConfiguration</key>
-    <string>${CONFIGURATION}</string>
-~~~
+	~~~
+	    <key>CompassConfiguration</key>
+	    <string>${CONFIGURATION}</string>
+	~~~
 
 ![import COMPASSDK](images/import_build_config.gif)
 
