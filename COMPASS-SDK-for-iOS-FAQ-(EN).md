@@ -1,5 +1,3 @@
-# COMPASS SDK FAQ
-
 ## Troubleshooting
 **Q. An exception occurred and printed on the console was 'Please set spotID as "CompassSDKInterstitialSpotID" in Info.plist.'. What does it mean?**
 

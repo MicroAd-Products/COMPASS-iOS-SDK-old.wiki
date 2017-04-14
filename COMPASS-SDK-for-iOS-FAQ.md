@@ -1,5 +1,3 @@
-# COMPASS SDK (iOS) FAQ
-
 ## 困ったときの Q&A
 **Q. 'Please set spotID as "CompassSDKInterstitialSpotID" in Info.plist.' というエラーが出て広告が表示されません.**
 
