@@ -9,15 +9,14 @@ iOS 8.0 以上
 
  * 利用フレームワーク
    * UIKit.framework
-   * CoreLocation.framework
    * AdSupport.framework
+   * CoreLocation.framework (位置情報サービスを利用する場合)
    * GoogleMobileAds.Framework (AdMob Mediation を利用する場合)
  
  * サードパーティーライブラリ管理
- 	* CocoaPods (GoogleMobileAds を導入するため)
+ 	* CocoaPods (GoogleMobleAds を導入するため)
 
 ## 実装手順
-
 
 ### COMPASS SDK を導入する
 
@@ -33,7 +32,7 @@ iOS 8.0 以上
 	    <string>${CONFIGURATION}</string>
 	~~~
 
-![import COMPASSDK](images/import_build_config.gif)
+![import COMPASSDK](images/01-import-build-config.gif)
 
 ### SDK を使用するための設定
 
@@ -42,7 +41,7 @@ iOS 8.0 以上
 | キー                                | 型      | 値                                                                              　   |
 |:-----------------------------------|:--------|:-------------------------------------------------------------------------------------|
 | CompassSDKInlineSpotID             | String  | 管理画面にて発行されたインライン広告枠コード <br>インライン広告を使用する場合に設定                                               |
-| CompassSDKInterstitialSpotID       | String  | 管理画面にて発行されたインターステシャル広告枠コード <br>インターステシャル広告を使用する場合に設定 | 
+| CompassSDKInterstitialSpotID       | String  | 管理画面にて発行されたインタースティシャル広告枠コード <br>インタースティシャル広告を使用する場合に設定 | 
 | CompassSDKLocationEnable           | Boolean | 広告表示に位置情報を利用するか <br> 利用する場合: YES<br> 利用しない場合: NO (デフォルト)        |
 | CompassSDKInlineRotation           | Boolean | 広告のローテーションを行うか <br> 行う場合: YES<br> 行わない場合: NO (デフォルト)               |
 | NSLocationWhenInUseUsageDescription| String  | 位置情報取得の許可を求めるためのメッセージ<br> 位置情報を連携させる場合は必須                |
@@ -65,7 +64,7 @@ iOS 8.0 以上
 	<string>Location WhenInUse?</string>
 ~~~
 
-#### インライン広告設定手順
+### インライン広告設定
 
 CompassView を実装するクラスのヘッダファイルに CompassView をインポートする.
 
@@ -73,7 +72,7 @@ CompassView を実装するクラスのヘッダファイルに CompassView を�
 	#import "CompassView.h"
 ~~~
 
-CompassView のデリゲートメソッドを実装する場合, ヘッダファイルにあるインターフェースで宣言する.
+CompassView のプロトコルメソッドを実装する場合, ヘッダファイルにあるインターフェースで宣言する.
 
 ~~~objectivec
 	@interface ViewController : UIViewController <CompassViewDelegate>
@@ -91,7 +90,7 @@ CompassView を実装するインプレメンテーションクラスの中に C
 
 ~~~objectivec
     self.compassView = [[CompassView alloc] initWithUIView:self.inlineUIView];
-    // デリゲートメソッドを使う時, デリゲートをアサインする.
+    // プロトコルメソッドを使う時, デリゲートをアサインする.
     [self.compassView setDelegate:self];
     // ビューの番号を設定する
     [self.compassView setTag:1];
@@ -101,7 +100,7 @@ CompassView を実装するインプレメンテーションクラスの中に C
     [self.compassView load];
 ~~~
 
-##### インライン広告クラス詳細
+#### インライン広告クラス詳細
  
  * メソッド一覧
  
@@ -115,7 +114,7 @@ CompassView を実装するインプレメンテーションクラスの中に C
  | reload               |(NSString *)spotID |表示したい広告のspotID                              |void   |広告の再読み込み<br>引数で指定した広告を表示させる                              |
  | requestLocation      |(BOOL)shouldRequestLocationRepeatedly   |常に位置情報を取得するか<br>YES :行う<br> NO:行わない  |void   |位置情報の許可ダイアログを表示<br> 広告でのみ位置情報を取得させる場合に呼び出しが必要|
  
- * デリゲートメソッド (任意)
+ * プロトコルメソッド (任意)
  
  | メソッド名              |引数                               | 引数概要              |概要                                       |
  |:----------------------|:---------------------------------|:---------------------|:------------------------------------------|
@@ -144,71 +143,190 @@ CompassView を実装するインプレメンテーションクラスの中に C
  |CVErrorCodeInvalidDisplayType |表示種別不正によるエラー                    |
  |CVErrorCodeFailureLocation    |位置情報取得失敗によるエラー                 |
  |CVErrorCodeErrorSystem        |システムエラー                             |
+
+![Obj-C-CompassView](images/02-compassinline.gif)
    	
-#### インターステシャル広告設定手順
+### インタースティシャル広告設定
 
-CompassInterstitialView を実装するクラスのヘッダファイルに CompassInterstitialView をインポートする.
-
-~~~objectivec
-	#import "CompassInterstitialView.h"
-~~~
-
-CompassInterstitialView のデリゲートメソッドを実装する場合, ヘッダファイルにあるインターフェースで宣言する.
+CompassInterstitial を実装するクラスのヘッダファイルに CompassInterstitial をインポートする.
 
 ~~~objectivec
-	@interface ViewController : UIViewController <CompassInterstitialViewDelegate>
+	#import <UIKit/UIKit.h>
+	#import "CompassInterstitial.h"
+	#import "CompassInterstitialDelegate.h"
 ~~~
 
-CompassInterstitialView を実装するクラスのインターフェースの中に CompassInterstitialView を宣言する.
+CompassInterstitial のプロトコルメソッドを実装する場合, ヘッダファイルにあるインターフェースで宣言する.
 
 ~~~objectivec
-    @property (nonatomic,retain) CompassInterstitialView *compassInterstitialView;
+	@interface ViewController : UIViewController <CompassInterstitialDelegate>
 ~~~
 
-CompassInterstitialView を実装するインプレメンテーションクラスの中に CompassInterstitialView のインスタンスを生成して必要なプロパティを定義する.
+CompassInterstitial を実装するクラスのインターフェースの中に CompassInterstitial を宣言する.
 
 ~~~objectivec
-    self.compassInterstitialView = [CompassInterstitialView sharedManager];
-    // デリゲートメソッドを使う時, デリゲートをアサインする.
-    [self.compassInterstitialView setDelegate:self];
-    // ビューの番号を定義する
-    [self.compassInterstitialView setTag:2];
-    // 位置情報サービスへのリクエスト
-    [self.compassInterstitialView requestLocation:YES];
-    // 広告をロードと表示する
-    [self.compassInterstitialView showAd];
+    @property (nonatomic, retain) CompassInterstitial *compassInterstitialVC;
 ~~~
 
-	
-##### インターステシャル広告クラス詳細
+CompassInterstitial を実装するインプレメンテーションクラスの中に CompassInterstitial のインスタンスを生成して必要なプロパティを定義する.
+
+~~~objectivec
+    self.compassInterstitialVC = [[CompassInterstitial alloc]initWithSpotId:NULL];
+    // プロトコルメソッドを使う時, デリゲートをアサインする.
+    [self.compassInterstitialVC setDelegate:self];
+    // 広告をリクエストする
+    [self.compassInterstitialVC requestAd];
+~~~
+
+位置情報を使う場合
+
+~~~objectivec
+    self.compassInterstitialVC = [[CompassInterstitial alloc]initWithSpotId:NULL];
+    // プロトコルメソッドを使う時, デリゲートをアサインする.
+    [self.compassInterstitialVC setDelegate:self];
+    // 広告をリクエストする
+    [self.compassInterstitialVC requestAdUseLocation:YES];
+~~~
+
+表示する場合
+
+~~~objectivec
+	[self.compassInterstitialVC presentCompassInterstitialFromParentViewController:self];
+~~~
+
+CompassInterstitial のインスタンスが一回しか使えません. 広告を複数回表示する場合は `didDismissCompassInterstitial` というプロトコルメソッドの中で新しいインスタンスを作成してください.
+
+#### インタースティシャル広告クラス詳細
  
  * メソッド一覧
+	<table>
+		<thead>
+			<tr>
+				<th>メソッド名</th>
+				<th>引数</th>
+				<th>引数概要</th>
+				<th>戻り値</th>
+				<th>概要</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>initWithSpotId:</td>
+				<td>spotId</td>
+				<td>COMPASS 管理画面で発行されて広告 ID の文字列</td>
+				<td>CompassInterstitial</td>
+				<td>SpotId を定義して初期化した CompassInterstitial のインスタンス</td>
+			</tr>
+			<tr>
+				<td>requestAd</td>
+				<td>-</td>
+				<td>-</td>
+				<td>-</td>
+				<td>インタースティシャル広告をリクエストする</td>
+			</tr>
+			<tr>
+				<td>requestAdUseLocation</td>
+				<td>shouldRequestLocationRepeatedly</td>
+				<td>常に位置情報を取得するか<br>YES: 行う<br>NO: 行わない</td>
+				<td>-</td>
+				<td>位置情報の許可ダイアログを表示<br> 広告でのみ位置情報を取得させる場合に呼び出しが必要</td>
+			</tr>
+			<tr>
+			<td>presentCompassInterstitialFromParentViewController:</td>
+				<td>parentViewController</td>
+				<td>インタースティシャルビューを表示する ViewController</td>
+				<td>-</td>
+				<td>インタースティシャル広告を表示する</td>
+			</tr>
+			<tr>
+				<td>isInterstitialLoaded</td>
+				<td>-</td>
+				<td>-</td>
+				<td>YES: ロードが完了<br>NO: ロードが未完了</td>
+				<td>広告のロードが完了になったかどうか</td>
+			</tr>
+		</tbody>
+	</table>
  
- | メソッド名         |引数             | 引数概要                                          | 戻り値                   |概要                                                                     |
- |:-----------------|:----------------|:------------------------------------------------|:------------------------|:------------------------------------------------------------------------|
- | sharedManager    |-                |-                                                |CompassInterstitialView  |CompassInterstitialView を<br>返すメソッド (シングルトン)                      | 
- | setTag           |(NSInteger)tag   | 設定するタグ                                      |void                     |タグの設定                                                                | 
- | showAd           |-                |-                                                |void                     |インタースティシャル広告の表示<br>Info.plist に設定している広告を表示する           |
- | showAd           |(NSString *)spotID |表示したい広告の spotID                             |void                     |インタースティシャル広告の表示<br>引数で指定した広告を表示させる                   |
- | requestLocation  |(BOOL)shouldRequestLocationRepeatedly   |常に位置情報を取得するか<br>YES :行う<br> NO:行わない  |void                     |位置情報の許可ダイアログを表示<br> 広告でのみ位置情報を取得させる場合に呼び出しが必要 |
+ * 必須のプロトコルメソッド
+	<table>
+		<thead>
+			<tr>
+				<th>メソッド名</th>
+				<th>引数</th>
+				<th>引数概要</th>
+				<th>概要</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>didDismissCompassInterstitial:</td>
+				<td>compassInterstitial</td>
+				<td>閉じた CompassInterstitial のインスタンス</td>
+				<td>インタースティシャル広告の非表示完了</td>
+			</tr>
+		</tbody>
+	</table>
+
+ * 任意のプロトコルメソッド
  
- * デリゲートメソッド (任意)
- 
- | メソッド名              |引数                                | 引数概要              |概要                                       |
- |:----------------------|:----------------------------------|:---------------------|:-----------------------------------------|
- | isLoadCompassSuccess  |(NSInteger)tag                     |ビューのタグ            |広告のロード成功                             | 
- | isLoadCompassFailure  |(NSInteger)tag<br>(NSError *)error|ビューのタグ<br>エラー情報|広告のロード失敗 <br> エラーの内訳は下表を参照|
- | isShowCompass         |(NSInteger)tag                     |ビューのタグ            |広告の表示完了                              |
- | isDismissCompass      |(NSInteger)tag                     |ビューのタグ            |広告の非表示完了                             |
+	<table>
+	    <thead>
+	        <tr>
+	            <th>メソッド名</th>
+	            <th>引数</th>
+	            <th>引数概要</th>
+	            <th>概要</th>
+	        </tr>
+	    </thead>
+	    <tbody>
+	        <tr>
+	            <td>compassInterstitialDidLoad:</td>
+	            <td>compassInterstitial</td>
+	            <td> 読み込む CompassInterstitial のインスタンス</td>
+	            <td>広告のロード成功</td>
+	        </tr>
+	        <tr>
+	            <td>willPresentCompassInterstitial:</td>
+	            <td>compassInterstitial</td>
+	            <td>表示する CompassInterstitial のインスタンス</td>
+	            <td>広告を表示する</td>
+	        </tr>
+	        <tr>
+	            <td>didPresentCompassInterstitial:</td>
+	            <td>compassInterstitial</td>
+	            <td>表示した CompassInterstitial のインスタンス</td>
+	            <td>広告の表示完了</td>
+	        </tr>
+	        <tr>
+	            <td>willDismissCompassInterstitial:</td>
+	            <td>compassInterstitial</td>
+	            <td>閉じる CompassInterstitial のインスタンス</td>
+	            <td>広告を非表示する</td>
+	        </tr>
+	        <tr>
+	            <td>compassInterstitialWasClicked:</td>
+	            <td>compassInterstitial</td>
+	            <td>タップした CompassInterstitial のインスタンス</td>
+	            <td>広告をタップした</td>
+	        </tr>
+	        <tr>
+	            <td>compassInterstitialDidFailToLoad:withNSError:</td>
+	            <td>compassInterstitial,<br>error</td>
+	            <td>読み込む CompassInterstitial のインスタンス,<br>エラー情報</td>
+	            <td>広告のロード失敗</td>
+	        </tr>
+	    </tbody>
+	</table>
  
  * エラー情報概要
   
  | NSError 変数名・キー名          |概要                                       |
  |:------------------------------|:-----------------------------------------|
- |Domain                         |エラードメイン<br>CVErrorDomain で固定        |
- |Code                           |エラーコード <br> 各概要については下表を参照 |
- |UserInfo                       |エラー情報詳細                               |
- |　NSLocalizedDescription       |エラー概要 (英語)                            |
+ |Domain                         |エラードメイン<br>CVErrorDomain で固定       |
+ |Code                           |エラーコード <br> 各概要については下表を参照    |
+ |UserInfo                       |エラー情報詳細                              |
+ |　NSLocalizedDescription       |エラー概要 (英語)                           |
  |　NSLocalizedRecoverySuggestion|復旧方法 (英語)                             |
  |　CVSuperError                 |ラップした元の NSError クラス                 |
     
@@ -224,9 +342,9 @@ CompassInterstitialView を実装するインプレメンテーションクラ�
  |CVErrorCodeErrorSystem        |システムエラー                             |
  |CIVErrorCodeFailureShow       |インタースティシャル広告表示失敗によるエラー    |
 
-![ObjC-COMPASS](images/banner_interstitial.gif)
+![Obj-C-CompassInterstitial](images/03-compassinterstitial.gif)
 
-#### AdMob Mediation を使う場合
+### AdMob Mediation を使う場合
 事前
 
 * COMPASS SDK をインポート
@@ -235,7 +353,7 @@ CompassInterstitialView を実装するインプレメンテーションクラ�
 * CocoaPods で GoogleMobileAds SDK をインストールする
 * AdMob 管理画面でアプリを登録
 
-##### GoogleMobileAds SDKをインストールする
+#### GoogleMobileAds SDK をインストールする
 
 CocoaPods をインストールしていない場合, ターミナルで下のコマンドを実行する. 
 (参考： [CocoaPods](https://cocoapods.org))
@@ -274,13 +392,13 @@ GoogleMobileAds を導入する.
     $ pod install
 ~~~
 
-![install CocoaPods](images/install_cocoapods.gif)
+![install CocoaPods](images/04-install-cocoapods.gif)
 
 **AdMob Mediation を使う場合 .xcodeproj ではなく CocoaPods で生成された .xcworkspace を使う.**
 
-##### AdMob 管理画面場でカスタムイベントを作成
+#### AdMob 管理画面場でカスタムイベントを作成
 
-![add Custom Event](images/customevent.png)
+![add Custom Event](images/05-customevent.png)
 
  
 | 項目                   |値                                  |
@@ -290,7 +408,7 @@ GoogleMobileAds を導入する.
 |Parameter              |COMPASS 管理画面で発行された広告枠 ID      |
 
 
-##### バナーのカスタムイベントを実装する場合
+#### バナーのカスタムイベントを実装する場合
 
 GoogleMobileAds をインポートする.
 
@@ -329,7 +447,7 @@ GADBannerView のインスタンスを生成し, プロパティを定義する.
 
 GADBannerView の詳しいことは [Firebase のバナー](https://firebase.google.com/docs/admob/ios/banner)へ
 
-##### インタースティシャルのカスタムイベントを実装する場合
+#### インタースティシャルのカスタムイベントを実装する場合
 
 GoogleMobileAds をインポートする.
 
@@ -377,7 +495,7 @@ GADInterstitial のインスタンスを生成し, プロパティを定義す�
 }
 ~~~
 
-![ObjC-COMPASS-AdMob](images/admob.gif)
+![ObjC-COMPASS-AdMob](images/06-admob.gif)
 
 GADInterstitial の詳しいことは [Firebase のインタースティシャル](https://firebase.google.com/docs/admob/ios/interstitial)へ
 
@@ -388,15 +506,18 @@ COMPASS SDK とライブラリのインポートしビルド設定を行った�
 "Bridging header" ファイルに以下のコードを追加する
 
 ~~~swift
+	#import <UIKit/UIKit.h>
 	// CompassView API を使う場合
 	#import "CompassView.h"
-	// CompassInterstitialView API を使う場合
-	#import "CompassInterstitialView.h"
+	// CompassInterstitial API を使う場合
+	#import "CompassInterstitial.h"
+	// CompassInterstitial プロトコルメソッドを使う場合
+	#import "CompassInterstitialDelegate.h"
 ~~~
 
-#### インライン広告設定手順
+### インライン広告設定
 
-CompassView のデリゲートメソッドを実装する場合, 宣言する.
+CompassView のプロトコルメソッドを実装する場合, 宣言する.
 
 ~~~swift
 	class ViewController: UIViewController, CompassViewDelegate
@@ -412,38 +533,60 @@ CompassView を実装するクラスの中に CompassView を宣言する.
 CompassView を実装するメソッドの中に CompassView のインスタンスを生成して必要なプロパティを定義する.
 
 ~~~swift
-    self.inline = CompassView.init(uiView: inlineView)
-    // デリゲートメソッドを使う時, デリゲートをアサインする.
-    self.inline?.delegate = self
+    inline = CompassView.init(uiView: inlineView)
+    // プロトコルメソッドを使う時, デリゲートをアサインする.
+    inline?.delegate = self
     // 広告をロードする
-    self.inline!.load()
+    inline?.load()
 ~~~
 
-#### インタースティシャル広告設定手順
+![Swift-CompassView](images/07-swift-compassinline.gif)
 
-CompassInterstitialView のデリゲートメソッドを実装する場合, 宣言する.
+#### インタースティシャル広告設定
+
+CompassInterstitial のプロトコルメソッドを実装する場合, 宣言する.
 
 ~~~swift
-	class ViewController: UIViewController, CompassInterstitialViewDelegate
+	class ViewController: UIViewController, CompassInterstitialDelegate
 ~~~
 
-CompassInterstitialView を実装するクラスの中に CompassInterstitialView を宣言する.
+CompassInterstitial を実装するクラスの中に CompassInterstitial を宣言する.
 
 ~~~swift
-    var compassInterstitial : CompassInterstitialView!
+    var interstitial : CompassInterstitial?
 ~~~
 
-CompassInterstitialView を実装するメソッドの中に CompassInterstitialView のインスタンスを生成して必要なプロパティを定義する.
+CompassInterstitial を実装するメソッドの中に CompassInterstitial のインスタンスを生成して必要なプロパティを定義する.
 
 ~~~swift
-    self.compassInterstitial = CompassInterstitialView.sharedManager()
-    self.compassInterstitial.delegate = self
-    self.compassInterstitial.showAd()
+    interstitial = CompassInterstitial.init(spotId: nil)
+    // プロトコルメソッドを実装する時, デリゲートをアサインする.
+    interstitial?.delegate = self
+    // 広告をリクエストする
+    interstitial?.requestAd()
 ~~~
 
-![Swift-COMPASS](images/swift-compass.gif)
+位置情報を使う場合
+
+~~~swift
+    interstitial = CompassInterstitial.init(spotId: nil)
+    // プロトコルメソッドを実装する時, デリゲートをアサインする.
+    interstitial?.delegate = self
+    // 広告をリクエストする
+    interstitial?.requestAdUseLocation(true)
+~~~
+
+表示する場合
+
+~~~swift
+	interstitial?.present(fromParentViewController: self)
+~~~
+
+CompassInterstitial のインスタンスが一回しか使えません. 広告を複数回表示する場合は `didDismiss()` というプロトコルメソッドの中で新しいインスタンスを作成してください.
+
+![Swift-CompassInterstitial](images/08-swift-compassinterstitial.gif)
  
-#### AdMob Mediation を使う場合
+### AdMob Mediation を使う場合
 事前
 
 * COMPASS SDK をインポート
@@ -452,7 +595,7 @@ CompassInterstitialView を実装するメソッドの中に CompassInterstitial
 * CocoaPods で GoogleMobileAds SDK をインストールする
 * AdMob 管理画面でアプリを登録
 
-##### GoogleMobileAds SDK をインストールする
+#### GoogleMobileAds SDK をインストールする
 
 CocoaPods をインストールしていない場合, ターミナルで下のコマンドを実行する. 
 (参考： [CocoaPods](https://cocoapods.org))
@@ -491,13 +634,13 @@ GoogleMobileAds を導入する.
     $ pod install
 ~~~
 
-![install CocoaPods](images/install_cocoapods.gif)
+![install CocoaPods](images/04-install-cocoapods.gif)
 
 **AdMob Mediation を使う場合 .xcodeproj ではなく CocoaPods で生成された .xcworkspace を使う.**
 
-#### AdMob 管理画面場でカスタムイベントを作成
+### AdMob 管理画面場でカスタムイベントを作成
 
-![Add Custom Event](images/customevent.png)
+![Add Custom Event](images/05-customevent.png)
 
  
 | 項目                   |値                                  |
@@ -507,7 +650,7 @@ GoogleMobileAds を導入する.
 |Parameter              |COMPASS 管理画面で発行された広告枠 ID     |
 
 
-##### バナーのカスタムイベントを実装する場合
+#### バナーのカスタムイベントを実装する場合
 
 GoogleMobileAds をインポートする
 
@@ -544,7 +687,7 @@ GADBannerView のインスタンスを生成し, プロパティを定義する.
 
 GADBannerView の詳しいことは [Firebase のバナー](https://firebase.google.com/docs/admob/ios/banner)へ
 
-##### インタースティシャルのカスタムイベントを実装する場合
+#### インタースティシャルのカスタムイベントを実装する場合
 
 GoogleMobileAds をインポートする.
 
@@ -601,5 +744,4 @@ GADInterstitial のインスタンスを生成し, プロパティを定義す�
 
 GADInterstitialの詳しいことは [Firebaseのインタースティシャル](https://firebase.google.com/docs/admob/ios/interstitial)へ
 
-
-![Swift-COMPASS-AdMob](images/swift-admob.gif)
+![Swift-COMPASS-AdMob](images/09-swift-admob.gif)
