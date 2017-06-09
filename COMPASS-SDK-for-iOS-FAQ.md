@@ -51,3 +51,16 @@ test
 **Q. 'W/Ads: There was a problem getting an ad response. ErrorCode: 1' というエラーが出て広告が表示されません.**
 
 **A.** AdMob の API リクエストパラメータに必要な AdUnitID が PublisherID になっています. 詳しくは [AdMob マニュアル](https://developers.google.com/android/reference/com/google/android/gms/ads/AdRequest#ERROR_CODE_INVALID_REQUEST) をご確認ください. 
+
+**Q. インタースティシャル広告が表示されません. 'COMPASS SDK WARNING: Please enable CompassSDKLocationEnabled in your Info.plist to use [CompassInterstitial requestAdUseLocation:]' というメッセージがコンソール上に出ています.**
+
+**A.** Info.plist にある `CompassSDKLocationEnabled` が有効になるかをご確認ください.
+
+**Q. インタースティシャル広告を再描画できません. また 'COMPASS SDK WARNING: This instance of CompassInterstitial is already presented. Please create another one.' というメッセージがコンソール上に出ています.**
+
+**A.** `CompassInterstitial` のインスタンスは広告表示の度に新しく作成してください.
+
+**Q. ''CompassInterstitialView' is deprecated: This is deprecated since version 2.1.0. Please use CompassInterstitial.' という警告メッセージが出ていますが使い続けていいですか？**
+
+**A.** CompassInterstitialView は非推奨です. 安定性のため, 特に複数の iOS バージョンを対応する場合, `CompassInterstitial` をお勧めします.
+
